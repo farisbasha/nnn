@@ -4841,6 +4841,12 @@ static char *coolsize(off_t size)
 		size = get_size(size, &rem, 1000);
 	}
 
+	/* Rounding up can carry into the next unit, e.g. 1023.95K -> 1M */
+	if (size == 1024) {
+		size = 1;
+		++i;
+	}
+
 	if (i > 0 && i < 6 && rem) {
 		ret = xstrsncpy(size_buf, xitoa(size), 12);
 		size_buf[ret - 1] = '.';
